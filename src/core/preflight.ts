@@ -106,7 +106,7 @@ export function preflight(doc: Doc, custom: Material[] = [], tool: string | null
   } else if (!mat.mirrored && job.mirror && mat.group !== 'custom') {
     out.push({ id: 'mirror-off', level: 'warning', text: later('check.mirrorOff'), fix: { label: later('fix.mirrorOff'), commands: [{ type: 'job', patch: { mirror: false } }] } });
   }
-  if (blade && mat.needsMat && job.mat === 'none') out.push({ id: 'mat', level: 'warning', text: later('check.needsMat'), fix: { label: later('fix.mat', { mat: MATS[usual].name }), commands: [{ type: 'job', patch: { mat: usual } }] } });
+  if (blade && mat.needsMat && job.mat === 'none') out.push({ id: 'mat', level: 'warning', text: later('check.needsMat'), fix: { label: later('fix.mat', { mat: named(usual) }), commands: [{ type: 'job', patch: { mat: usual } }] } });
 
   // Film for pressing is blank. The cutter would search in vain for marks that are printed on other sheets.
   if (blade && plan.regmarks && mat.group === 'htv' && mat.id !== 'sublimation') out.push({ id: 'marks-film', level: 'warning', text: later('check.marksOnFilm'), fix: { label: later('fix.marksOff'), commands: [{ type: 'job', patch: { regmarks: false } }] } });
@@ -193,8 +193,8 @@ export function preflight(doc: Doc, custom: Material[] = [], tool: string | null
     out.push({ id: 'holder-empty', level: 'warning', text: later(machine.holders === 1 ? 'check.noBlade' : holderOf(knife.settings, machine) === 2 ? 'check.noBladeRight' : 'check.noBladeLeft') });
   }
   if (blade && tool === 'ratchet') out.push({ id: 'ratchet', level: 'info', text: later('check.ratchet') });
-  const colours = runLayers(doc).filter((l) => l.action === 'cut');
-  if (!job.separate && !job.regmarks && new Set(colours.map((l) => l.color.toLowerCase())).size > 1) out.push({ id: 'colors', level: 'info', text: later('check.colours', { n: colours.length }), fix: { label: later('fix.layers'), commands: [{ type: 'job', patch: { separate: true, colorMarks: true } }] } });
+  const colours = new Set(runLayers(doc).filter((l) => l.action === 'cut').map((l) => l.color.toLowerCase())).size;
+  if (!job.separate && !job.regmarks && colours > 1) out.push({ id: 'colors', level: 'info', text: later('check.colours', { n: colours }), fix: { label: later('fix.layers'), commands: [{ type: 'job', patch: { separate: true, colorMarks: true } }] } });
   if (penAt && sits(penAt) !== 'pen') {
     out.push({ id: 'pen', level: swap || (sits(penAt) && sits(penAt) !== 'empty') ? 'warning' : 'info', text: later(machine.holders === 1 ? 'check.insertPen' : penAt === 1 ? 'check.insertPenLeft' : 'check.insertPenRight') });
   }

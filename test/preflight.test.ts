@@ -58,6 +58,15 @@ describe('what the check before cutting says', () => {
     expect(shown('fr', i.fix!.label)).toBe('Utiliser le tapis 21,6 × 30,5 cm (A4)');
     expect(shown('en', i.fix!.label)).toBe('Use the 21.6 × 30.5 cm (A4) mat');
   });
+  it('names the mat of a repair in the unit picked for mats', () => {
+    const d = run(emptyDoc(), rect(10, 10, 20, 20), job({ mat: 'none', materialId: 'cardstock' })), at = (unit: 'in' | 'cm') => shown('es', find(preflight(d, [], null, undefined, null, undefined, [], unit), 'mat').fix!.label);
+    expect([at('in'), at('cm')]).toEqual(['Usar la base de corte de 12 × 12″', 'Usar la base de corte de 30,5 × 30,5 cm']);
+  });
+  it('counts colours, not layers', () => {
+    const layers = ['#d01010', '#10a040', '#10A040'].map((color, i) => ({ ...emptyDoc().layers[0], id: `l${i}`, color })), d = { ...emptyDoc(), layers };
+    const full = layers.reduce((x, l, i) => run(x, { type: 'add', objects: [{ type: 'shape', layerId: l.id, shape: { kind: 'rect', w: 20, h: 20, radius: 0 }, matrix: [1, 0, 0, 1, 30 + 40 * i, 30] } as NewObject] }), d);
+    expect(find(preflight(full), 'colors').text.en).toMatch(/^The design has 2 colours,/);
+  });
   it('tells the holders apart', () => {
     const d = run(emptyDoc(), rect(10, 10, 20, 20)), at = (m: string) => shown('fr', find(preflight(d, [], 'empty', undefined, null, findPlotter(m), ['empty']), 'holder-empty').text);
     expect(at('cameo4')).toContain('porte-lame de gauche et');
