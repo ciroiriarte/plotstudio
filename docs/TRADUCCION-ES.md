@@ -1,7 +1,7 @@
 # Traducción de PlotStudio al español
 
 El alemán y el inglés están en el código: `t('Deutsch', 'English')` en la interfaz y objetos
-`{ de, en }` en los datos. Los errores del motor ya están en `locales/es.po`. El resto está en
+`{ de, en }` en los datos. Los errores del motor y la revisión antes de cortar ya están en `locales/es.po`. El resto está en
 `src/core/i18n/es/`, con el texto inglés como clave. Un texto sin traducción aparece en inglés.
 
 Es un solo español neutro para todos los países, con base latinoamericana, que trata de **tú**.

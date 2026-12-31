@@ -8,6 +8,7 @@ import { advise, type Outcome } from '../src/core/advice';
 import { BOXES, boxPieces } from '../src/core/boxes';
 import { applyCommand, emptyDoc, type Command, type NewObject } from '../src/core/commands';
 import { LANGS, hasText, pick, systemLang, tr } from '../src/core/i18n';
+import { shown } from '../src/core/i18n/message';
 import { DISAMBIG } from '../src/core/i18n/es/disambig';
 import { MSG_ES } from '../src/core/i18n/es/messages';
 import { NAMES_ES } from '../src/core/i18n/es/names';
@@ -77,41 +78,7 @@ describe('Spanish', () => {
     expect(pick('es', { de: 'Motiv', en: 'Design' })).toBe('Diseño');
   });
 
-  it('knows every sentence with values of the check before cutting, in French too', () => {
-    // Taken from the code itself, so that a sentence somebody rewords there is missed here.
-    const code = readFileSync('src/core/preflight.ts', 'utf8'), said: string[] = [];
-    const words: Record<string, string> = { 'machine.name': 'Cameo 4', 'side.en': 'left ', 'holder.en': 'into the right holder' };
-    /** A template and all its variants. Values become a number. */
-    const variants = (s: string): string[] => {
-      const at = s.indexOf('${');
-      if (at < 0) return [s];
-      let end = at + 2;
-      for (let depth = 1; depth; end++) depth += s[end] === '{' ? 1 : s[end] === '}' ? -1 : 0;
-      const hole = s.slice(at + 2, end - 1), pick = /\? (?:'([^']*)'|`(.*)`) : (?:'([^']*)'|`(.*)`)$/s.exec(hole);
-      const to = pick ? [pick[1] ?? pick[2], pick[3] ?? pick[4]].flatMap(variants) : [hole.startsWith('matLabel') ? '12 × 12″' : words[hole] ?? '12'];
-      return to.flatMap((x) => variants(s.slice(end)).map((rest) => s.slice(0, at) + x + rest));
-    };
-    for (const m of code.matchAll(/\ben: `/g)) {
-      let end = m.index + 5;
-      for (let depth = 0; depth || code[end] !== '`'; end++) depth += code.startsWith('${', end) ? 1 : code[end] === '}' ? -1 : 0;
-      said.push(...variants(code.slice(m.index + 5, end)));
-    }
-    const heads = ['The cut is not entirely on the leftover piece.', 'The alignment crosses are off the mat.', 'The alignment crosses are off the material.'];
-    for (const h of heads) expect(code).toContain(`'${h}'`);
-    const whole = said.flatMap((s) => (s.startsWith(' ') ? heads.map((h) => h + s) : [s])).concat(heads.map((h) => `${h} It does not fit the shape of the piece, not even turned.`));
-    expect(whole.length).toBeGreaterThan(20);
-    for (const lang of ['es', 'fr'] as const) expect(whole.filter((s) => !hasText(lang, '', s) || /\b(the|at most|with|its|there)\b/i.test(tr(lang, '', s)))).toEqual([]);
-  });
-
-  it('puts the sentences of the check before cutting together', () => {
-    expect(es('1 object(s) are exact duplicates and would be cut twice.')).toBe('1 objeto es un duplicado exacto y se cortaría dos veces.');
-    expect(es('2 object(s) are exact duplicates and would be cut twice.')).toBe('2 objetos son duplicados exactos y se cortarían dos veces.');
-    expect(es('The 30.5 × 30.5 cm mat does not fit the Portrait 3.')).toBe('La base de corte de 30,5 × 30,5 cm no cabe en la Portrait 3.');
-    expect(es('Use the 12 × 12″ mat')).toBe('Usar la base de corte de 12 × 12″');
-    expect(es('The cut is not entirely on the leftover piece. The design needs 12.5 × 8.0 cm with its crosses, there are only 10.0 × 8.0 cm.')).toBe('El corte no queda entero sobre el sobrante. El diseño necesita 12,5 × 8,0 cm con sus cruces y solo hay 10,0 × 8,0 cm.');
-    expect(es('The cut is not entirely on the leftover piece. It does not fit the shape of the piece, not even turned.')).toBe('El corte no queda entero sobre el sobrante. No cabe en la forma del sobrante, ni siquiera girado.');
-    for (const [side, word] of [['', 'portaherramientas y'], ['left ', 'izquierdo'], ['right ', 'derecho']]) expect(es(`The cutter reports that no blade is inserted. Push it all the way into the ${side}holder and lock it.`)).toContain(word);
-    expect(es('Put the pen into the left holder, where the blade usually sits, and lock it. Thin pens need a pen adapter for this.')).toBe('Coloca el bolígrafo en el portaherramientas izquierdo, donde suele ir la cuchilla, y asegúralo. Los bolígrafos finos necesitan un adaptador.');
+  it('says where the cut will be', () => {
     expect(es('The cut spans 1.0 to 5.0 cm from the left and 2.0 to 6.0 cm from the top. Cover that area with material.')).toMatch(/^El corte va de /);
     expect(es('The design spans 1 to 5 cm from the left and 2 to 6 cm from the top. Cover that area with material.')).toMatch(/^El diseño va de /);
   });
@@ -121,7 +88,7 @@ describe('Spanish', () => {
     const square = { type: 'shape', shape: { kind: 'rect', w: 20, h: 20, radius: 0 }, matrix: [1, 0, 0, 1, 50, 50] } as NewObject;
     const wide = run(run(emptyDoc(), { type: 'job', patch: { mat: '12x12', media: { w: MATS['12x12'].w + 5.2, h: 200 } } }), { type: 'add', objects: [square] });
     const text = preflight(wide).find((i) => i.id === 'overhang')?.text;
-    expect(text && pick('es', text)).toMatch(/^El material sobresale 5,2 mm por la derecha /);
+    expect(text && shown('es', text)).toMatch(/^El material sobresale 5,2 mm por la derecha /);
   });
 
   it('puts advice, pressing and the parts of boxes together', () => {

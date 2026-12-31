@@ -167,6 +167,362 @@ msgid_plural "{n} objects extend past the material."
 msgstr[0] ""
 msgstr[1] ""
 
+#. Check before cutting. “Cut” is what a layer does, as in the list of layers
+msgctxt "check.empty"
+msgid "There is nothing to cut. Add a design, set a layer to “Cut” or show a hidden layer."
+msgstr ""
+
+#. Check before cutting. Leftover piece: a piece of material that is not a whole sheet.
+msgctxt "place.scrap"
+msgid "The cut is not entirely on the leftover piece."
+msgstr ""
+
+#. Check before cutting. Leftover piece: a piece of material that is not a whole sheet. It has a shape of its own
+msgctxt "place.scrapShape"
+msgid "The cut is not entirely on the leftover piece. It does not fit the shape of the piece, not even turned."
+msgstr ""
+
+#. Check before cutting. Leftover piece: a piece of material that is not a whole sheet. {w} × {h}: what the design needs, {roomW} × {roomH}: what is there. Crosses: they help to line up several colours
+msgctxt "place.scrapRoomCrosses"
+msgid "The cut is not entirely on the leftover piece. The design needs {w} × {h} cm with its crosses, there are only {roomW} × {roomH} cm."
+msgstr ""
+
+#. Check before cutting. Leftover piece: a piece of material that is not a whole sheet. {w} × {h}: what the design needs, {roomW} × {roomH}: what is there
+msgctxt "place.scrapRoom"
+msgid "The cut is not entirely on the leftover piece. The design needs {w} × {h} cm, there are only {roomW} × {roomH} cm."
+msgstr ""
+
+#. Check before cutting. Alignment crosses: they help to line up several colours. {w} × {h}: what the design needs, {roomW} × {roomH}: what is there
+msgctxt "place.matRoom"
+msgid "The alignment crosses are off the mat. The design needs {w} × {h} cm with its crosses, there are only {roomW} × {roomH} cm."
+msgstr ""
+
+#. Check before cutting. Alignment crosses: they help to line up several colours.
+msgctxt "place.mat"
+msgid "The alignment crosses are off the mat."
+msgstr ""
+
+#. Check before cutting. Alignment crosses: they help to line up several colours. {w} × {h}: what the design needs, {roomW} × {roomH}: what is there
+msgctxt "place.materialRoom"
+msgid "The alignment crosses are off the material. The design needs {w} × {h} cm with its crosses, there are only {roomW} × {roomH} cm."
+msgstr ""
+
+#. Check before cutting. Alignment crosses: they help to line up several colours.
+msgctxt "place.material"
+msgid "The alignment crosses are off the material."
+msgstr ""
+
+#. Button that repairs a problem found before cutting. It: the leftover piece of material
+msgctxt "fix.ontoScrap"
+msgid "Place the design on it"
+msgstr ""
+
+#. Button that repairs a problem found before cutting.
+msgctxt "fix.move"
+msgid "Move the design"
+msgstr ""
+
+#. Button that repairs a problem found before cutting. Makes the design smaller
+msgctxt "fix.shrink"
+msgid "Shrink to fit"
+msgstr ""
+
+#. Button that repairs a problem found before cutting. Moves the design
+msgctxt "fix.ontoMaterial"
+msgid "Move onto material"
+msgstr ""
+
+#. Button that repairs a problem found before cutting. Opens a window
+msgctxt "fix.split"
+msgid "Split over several sheets"
+msgstr ""
+
+#. Size of a cutting mat for A4 paper, part of a sentence such as “Use the 21.6 × 30.5 cm (A4) mat”
+msgctxt "mat.cmA4"
+msgid "{w} × {h} cm (A4)"
+msgstr ""
+
+#. Size of a cutting mat, part of a sentence such as “Use the 30.5 × 30.5 cm mat”
+msgctxt "mat.cm"
+msgid "{w} × {h} cm"
+msgstr ""
+
+#. Check before cutting. {mat}: size of a cutting mat, such as 12 × 12″. {cutter}: name of the machine
+msgctxt "check.matModel"
+msgid "The {mat} mat does not fit the {cutter}."
+msgstr ""
+
+#. Button that repairs a problem found before cutting. {mat}: size of a cutting mat, such as 12 × 12″.
+msgctxt "fix.mat"
+msgid "Use the {mat} mat"
+msgstr ""
+
+#. Check before cutting. Cutting without a mat
+msgctxt "check.widerThanCutter"
+msgid "The material is larger than the machine width (at most {w} × {h} mm)."
+msgstr ""
+
+#. Check before cutting.
+msgctxt "check.largerThanMat"
+msgid "The material is too large for the mat (at most {w} × {h} mm)."
+msgstr ""
+
+#. Button that repairs a problem found before cutting. Shrinks a sheet that is too large to what the mat or machine allows
+msgctxt "fix.sheetSize"
+msgid "Adjust size"
+msgstr ""
+
+#. Check before cutting. Registration marks: printed marks the cutter looks for
+msgctxt "check.marksOffMat"
+msgid "The sheet sticks out past the mat, and a registration mark would be off it. Move the marks inwards, then print the sheet again."
+msgstr ""
+
+#. Button that repairs a problem found before cutting. Registration marks, away from the edge of the sheet
+msgctxt "fix.marksInwards"
+msgid "Move the marks inwards"
+msgstr ""
+
+#. Check before cutting. Position correction: a setting that shifts every cut
+msgctxt "check.reachOffset"
+msgid "With the position correction the cut is too close to the edge for the cutter to reach."
+msgstr ""
+
+#. Check before cutting. The design is drawn with a pen
+msgctxt "check.penOffMat"
+msgid "The drawing reaches past the mat, where the pen has nothing under it."
+msgstr ""
+
+#. Check before cutting.
+msgctxt "check.bladeOffMat"
+msgid "The cut reaches past the mat, where the blade has nothing under it."
+msgstr ""
+
+#. Check before cutting. {cutter}: name of the machine
+msgctxt "check.reachEdge"
+msgid "The cut is too close to the edge. The {cutter} cuts up to {w} mm wide."
+msgstr ""
+
+#. Check before cutting. Pinch rollers: they press the material onto the feed of the cutter
+msgctxt "check.overhang"
+msgid "The material sticks out {w} mm past the grid of the mat on the right. This strip stays empty, the design has to lie on the mat. Check that the material clears the pinch rollers, or lay it down upright."
+msgstr ""
+
+#. Check before cutting. Film for shirts is cut from the back
+msgctxt "check.mirror"
+msgid "This material has to be cut mirrored, otherwise the design ends up reversed."
+msgstr ""
+
+#. Button that repairs a problem found before cutting.
+msgctxt "fix.mirrorOn"
+msgid "Turn on mirroring"
+msgstr ""
+
+#. Check before cutting.
+msgctxt "check.mirrorOff"
+msgid "Mirroring is on, which is unusual for this material."
+msgstr ""
+
+#. Button that repairs a problem found before cutting.
+msgctxt "fix.mirrorOff"
+msgid "Turn off mirroring"
+msgstr ""
+
+#. Check before cutting.
+msgctxt "check.needsMat"
+msgid "This material needs a cutting mat. Without it the blade cuts into the cutter itself."
+msgstr ""
+
+#. Check before cutting. Film: vinyl for shirts
+msgctxt "check.marksOnFilm"
+msgid "Registration marks are on, but nothing is printed on this film. The cutter would search for them in vain."
+msgstr ""
+
+#. Button that repairs a problem found before cutting. Registration marks
+msgctxt "fix.marksOff"
+msgid "Turn off the marks"
+msgstr ""
+
+#. Check before cutting.
+msgctxt "check.sheetOverA3"
+msgid "The sheet is larger than A3. A normal printer shrinks it, which puts the registration marks in the wrong place."
+msgstr ""
+
+#. Button that repairs a problem found before cutting.
+msgctxt "fix.a4"
+msgid "Use an A4 sheet"
+msgstr ""
+
+#. Check before cutting.
+msgctxt "check.sheetTooSmall"
+msgid "The sheet is too small for registration marks."
+msgstr ""
+
+#. Check before cutting. Registration marks: printed marks near the corners of the sheet
+msgctxt "check.outsideMarks"
+msgid "The cut comes too close to the edge. With registration marks it has to lie between the marks."
+msgstr ""
+
+#. Check before cutting. The sensor of the cutter reads the printed registration marks
+msgctxt "check.onMarks"
+msgid "Objects overlap the registration mark area. The sensor would misread the marks."
+msgstr ""
+
+#. Check before cutting. {n} counts the objects that lie exactly on top of another one
+msgctxt "check.duplicate"
+msgid "One object is an exact duplicate and would be cut twice."
+msgid_plural "{n} objects are exact duplicates and would be cut twice."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Button that repairs a problem found before cutting.
+msgctxt "fix.duplicates"
+msgid "Delete duplicates"
+msgstr ""
+
+#. Check before cutting.
+msgctxt "check.overlap"
+msgid "Objects overlap. The blade will cut straight through the neighbouring shape."
+msgstr ""
+
+#. Button that repairs a problem found before cutting. Joins overlapping shapes into one
+msgctxt "fix.weld"
+msgid "Weld"
+msgstr ""
+
+#. Button that repairs a problem found before cutting. Template: a sheet with holes for rhinestones
+msgctxt "fix.template"
+msgid "Get the template ready"
+msgstr ""
+
+#. Check before cutting. Stones: rhinestones to iron on. Template: a sheet with holes for them
+msgctxt "check.stonesPen"
+msgid "The pen only draws the holes for the stones. PlotStudio can set everything up for the template: template film, and only the holes get cut."
+msgstr ""
+
+#. Check before cutting. Rhinestone template film is a material in the list, not the stencil film
+msgctxt "check.stonesFilm"
+msgid "The holes for the stones are cut into rhinestone template film, not into the material for the shirt. Card will do to try it out."
+msgstr ""
+
+#. Check before cutting. Template: a sheet with holes for rhinestones
+msgctxt "check.stonesOnly"
+msgid "Other lines will be cut into the template film along with the holes."
+msgstr ""
+
+#. Button that repairs a problem found before cutting. Holes for rhinestones
+msgctxt "fix.onlyHoles"
+msgid "Cut only the holes"
+msgstr ""
+
+#. Check before cutting. Weeding: peeling off the vinyl that is not part of the design
+msgctxt "check.tiny"
+msgid "Some parts are smaller than 1.2 mm and tend to lift off while weeding."
+msgstr ""
+
+#. Check before cutting. A font made of single lines
+msgctxt "check.penText"
+msgid "This writing is meant for a pen. The blade would only slit fine lines into the material."
+msgstr ""
+
+#. Button that repairs a problem found before cutting.
+msgctxt "fix.pen"
+msgid "Draw it with the pen"
+msgstr ""
+
+#. Check before cutting. Open: the line does not end where it starts
+msgctxt "check.openLines"
+msgid "Open lines will be cut but do not release a piece."
+msgstr ""
+
+#. Check before cutting. {layer}: name of a layer, {speed}: the highest speed of the machine
+msgctxt "check.range"
+msgid "Layer “{layer}”: force must be 1–33, speed 1–{speed} and depth 0–10."
+msgstr ""
+
+#. Check before cutting. Holder: where the blade or pen sits in the cutter. “Automatic” is a choice in the list at the top
+msgctxt "check.penInHolder"
+msgid "There is a pen in the holder for the blade. Insert the blade. If you have set the pen yourself, set the holder at the top back to “Automatic”."
+msgstr ""
+
+#. Check before cutting. Holder: where the blade or pen sits in the cutter
+msgctxt "check.noBlade"
+msgid "The cutter reports that no blade is inserted. Push it all the way into the holder and lock it."
+msgstr ""
+
+#. Check before cutting. Holder: where the blade or pen sits in the cutter
+msgctxt "check.noBladeRight"
+msgid "The cutter reports that no blade is inserted. Push it all the way into the right holder and lock it."
+msgstr ""
+
+#. Check before cutting. Holder: where the blade or pen sits in the cutter
+msgctxt "check.noBladeLeft"
+msgid "The cutter reports that no blade is inserted. Push it all the way into the left holder and lock it."
+msgstr ""
+
+#. Check before cutting. Ratchet blade: its depth is set by turning it by hand
+msgctxt "check.ratchet"
+msgid "Ratchet blade detected: set the depth on the blade itself, the blade depth slider has no effect."
+msgstr ""
+
+#. Check before cutting. {n} is always 2 or more
+msgctxt "check.colours"
+msgid "The design has {n} colour, which would be cut from the same material. For different materials, cut one layer at a time."
+msgid_plural "The design has {n} colours, which would all be cut from the same material. For different materials, cut one layer at a time."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Button that repairs a problem found before cutting. Each layer becomes a run of its own that the person starts
+msgctxt "fix.layers"
+msgid "One layer at a time"
+msgstr ""
+
+#. Check before cutting. Holder: where the blade or pen sits in the cutter. Pen adapter: a sleeve that makes a thin pen fit
+msgctxt "check.insertPen"
+msgid "Put the pen into the holder, where the blade usually sits, and lock it. Thin pens need a pen adapter for this."
+msgstr ""
+
+#. Check before cutting. Holder: where the blade or pen sits in the cutter. Pen adapter: a sleeve that makes a thin pen fit
+msgctxt "check.insertPenLeft"
+msgid "Put the pen into the left holder, where the blade usually sits, and lock it. Thin pens need a pen adapter for this."
+msgstr ""
+
+#. Check before cutting. Holder: where the blade or pen sits in the cutter. Pen adapter: a sleeve that makes a thin pen fit
+msgctxt "check.insertPenRight"
+msgid "Put the pen into the right holder and lock it. Thin pens need a pen adapter for this."
+msgstr ""
+
+#. Check before cutting. One holder for both pen and blade
+msgctxt "check.toolChange"
+msgid "Drawing comes first, then cutting. PlotStudio pauses in between so you can swap the pen for the blade. Leave the material loaded."
+msgstr ""
+
+#. Check before cutting. {n} is always 2 or more
+msgctxt "check.pens"
+msgid "There is {n} layer to draw in different colours. It is drawn with the same pen. To change pens, draw one layer at a time."
+msgid_plural "There are {n} layers to draw in different colours. They are all drawn with the same pen. To change pens, draw one layer at a time."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Check before cutting. Pinch rollers: they press the mat onto the feed of the cutter
+msgctxt "check.smallMat"
+msgid "Small mat: move the right pinch roller so that both rollers grip the mat, and make a test cut first."
+msgstr ""
+
+#. Check before cutting. Pinch rollers: they press the material onto the feed of the cutter
+msgctxt "check.narrow"
+msgid "Narrow material without a mat: make sure both pinch rollers grip it."
+msgstr ""
+
+#. Shown in place of the checks before cutting, while the person picks what to cut
+msgctxt "check.pickParts"
+msgid "Click the parts you want on the mat."
+msgstr ""
+
+#. Shown in place of the checks before cutting, while the person marks a leftover piece of material
+msgctxt "check.scrapWhere"
+msgid "First show where your leftover piece lies."
+msgstr ""
+
 #. Behind the name of a language in the settings, as in “Italiano (draft)”: nobody with that mother tongue has checked it yet
 msgctxt "settings.draft"
 msgid "draft"

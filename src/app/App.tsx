@@ -11,6 +11,7 @@ import { SplitDialog } from './Tiles';
 import { MachineCard } from './MachineCard';
 import { findPlotter } from '../core/machines';
 import { preflight, type Issue } from '../core/preflight';
+import { later } from '../core/i18n/message';
 import { translate } from '../core/geometry';
 import { act, app, call, ctrl, dispatch, download, importFile, lang, t, toast, toasts } from './api';
 import { UpdateDialog } from './News';
@@ -54,9 +55,9 @@ export function pickFiles(accept: string) {
 /** .klinge: projects from before the program was renamed */
 const PROJECT = '.plotstudio,.klinge', IMPORT = `.svg,.pdf,.dxf,.studio3,.studio,.png,.jpg,.jpeg,${PROJECT}`;
 
-const PICK: Issue = { id: 'parts', level: 'error', text: { de: 'Klicke auf der Matte die Teile an, die drankommen sollen.', en: 'Click the parts you want on the mat.' } };
+const PICK: Issue = { id: 'parts', level: 'error', text: later('check.pickParts') };
 
-const WHERE: Issue = { id: 'scrap', level: 'error', text: { de: 'Zeig zuerst, wo dein Reststück liegt.', en: 'First show where your leftover piece lies.' } };
+const WHERE: Issue = { id: 'scrap', level: 'error', text: later('check.scrapWhere') };
 
 export function App() {
   const s = app.use(), u = ui.use(), { list } = toasts.use();

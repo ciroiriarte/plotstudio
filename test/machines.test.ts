@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pick } from '../src/core/i18n';
+import { shown } from '../src/core/i18n/message';
 import { applyCommand as run, emptyDoc, type Command, type NewObject } from '../src/core/commands';
 import { setupCommands, toolCommands } from '../src/core/gpgl';
 import { canUse, findPlotter, fullMats, MATS, mediaFor, oldModel, plotterByName, plotterByUsb, PLOTTERS } from '../src/core/machines';
@@ -74,9 +74,9 @@ describe('preflight per cutter', () => {
   });
   it('names the mat in the unit picked for the mat', () => {
     const d = doc(10, 50), at = (unit: 'in' | 'cm') => preflight(d, [], null, undefined, null, p('portrait3'), [], unit).find((x) => x.id === 'mat-model')!;
-    expect(at('in').text).toEqual({ de: 'Die Matte 12 × 12″ passt nicht in die Portrait 3.', en: 'The 12 × 12″ mat does not fit the Portrait 3.' });
-    expect(at('cm').text).toEqual({ de: 'Die Matte 30,5 × 30,5 cm passt nicht in die Portrait 3.', en: 'The 30.5 × 30.5 cm mat does not fit the Portrait 3.' });
-    expect(at('cm').fix!.label).toEqual({ de: 'Matte 20,3 × 30,5 cm verwenden', en: 'Use the 20.3 × 30.5 cm mat' });
+    expect(at('in').text).toMatchObject({ de: 'Die Matte 12 × 12″ passt nicht in die Portrait 3.', en: 'The 12 × 12″ mat does not fit the Portrait 3.' });
+    expect(at('cm').text).toMatchObject({ de: 'Die Matte 30,5 × 30,5 cm passt nicht in die Portrait 3.', en: 'The 30.5 × 30.5 cm mat does not fit the Portrait 3.' });
+    expect(at('cm').fix!.label).toMatchObject({ de: 'Matte 20,3 × 30,5 cm verwenden', en: 'Use the 20.3 × 30.5 cm mat' });
   });
   it('takes A4 on a Portrait, but not up to its edge', () => {
     const a4 = { mat: '8x12' as const, media: { w: 210, h: 297 } };
@@ -101,8 +101,8 @@ describe('preflight per cutter', () => {
     const wide = { mat: '12x12' as const, media: { w: 320, h: 240 } };
     expect(ids(doc(10, 50, wide))).toEqual(['overhang']);
     const note = preflight(doc(10, 50, wide), [], null, undefined, null, p('cameo5alpha'))[0].text;
-    expect(pick('fr', note)).toContain('15,2 mm');
-    for (const i of [note, said.text]) expect(pick('fr', i)).not.toBe(i.en);
+    expect(shown('fr', note)).toContain('15,2 mm');
+    for (const i of [note, said.text]) expect(shown('fr', i)).not.toBe(i.en);
     const right = doc(10, 50, { ...wide, mirror: true, materialId: 'htv-smooth' }), left = applyCommand(right, { type: 'align', ids: right.objects.map((o) => o.id), edge: 'left', to: 'media' }).doc;
     expect(errors(left, 'cameo5alpha')).toEqual([]);
     expect(region(low.job)).toEqual({ x: 0, y: 0, w: 240, h: MATS['12x12'].h });
